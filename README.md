@@ -1,6 +1,6 @@
 # Falcon Keys — Script Studio
 
-**Version de travail 0.2 · pages de projet en cours de création**
+**Version de travail 0.3 · dossier autonome prêt pour la recette**
 
 Script Studio est un atelier de conception de films : partir d’une idée, ouvrir ou créer un projet, puis le développer dans des espaces consacrés au Studio, à l’Écriture, à la Narration, à la Réalisation et au Robot. Le projet est gratuit et distribué sous licence MIT.
 
@@ -28,17 +28,23 @@ Les outils avancés de production, la restauration de versions, le dépouillemen
 
 Les projets sont enregistrés dans le stockage local du navigateur utilisé. Ils ne sont pas transmis à un serveur. Pour déplacer un projet vers un autre appareil ou navigateur, utilise **Fichier → Exporter le projet JSON**, puis importe ce fichier sur l’autre appareil. Les images de storyboard sont intégrées au projet JSON, avec une limite de 2,5 Mo par image.
 
-## Structure
+## Structure du dossier
 
 ```text
-index.html       Entrée de l’application
-css/styles.css   Identité visuelle commune, adaptée au hors-ligne
-js/app.js        Navigation, projets, stockage et interactions de la V0.1
+index.html                 Entrée de l’application
+css/styles.css             Identité visuelle Cinema Gold, responsive et impression
+js/app.js                  Navigation, modèle, stockage et interactions
+docs/                      Guide de prise en main et architecture
+examples/                  Projet exemple importable
+schemas/                   Schéma JSON du format natif
+tests/                     Vérifications statiques sans dépendance
+LICENSE                    Licence MIT
+package.json               Commandes de vérification locales
 ```
 
 ## Compatibilité et limites
 
-Conçu pour les versions modernes de Chrome, Edge, Firefox et Safari. La sauvegarde repose sur le stockage local du navigateur ; elle ne remplace pas une copie JSON externe. Les tests fonctionnels navigateur restent à effectuer dans un environnement disposant d’un navigateur compatible. Les portables macOS et Windows seront étudiés après validation de la version HTML.
+Conçu pour les versions modernes de Chrome, Edge, Firefox et Safari. La sauvegarde repose sur le stockage local du navigateur ; elle ne remplace pas une copie JSON externe. Consulte [le guide de prise en main](docs/guide-utilisateur.md) et ouvre `examples/projet-exemple.fkproject.json` avec **Fichier → Importer un projet JSON** pour découvrir les pages reliées. Lance `npm test` ou `node tests/check-static.mjs` pour vérifier la structure hors ligne. Les tests interactifs navigateur restent à effectuer dans un environnement disposant d’un navigateur compatible. Les portables macOS et Windows seront étudiés après validation de la version HTML.
 
 ## Licence
 
