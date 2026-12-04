@@ -1,51 +1,46 @@
 # Falcon Keys — Script Studio
 
-**Version de travail 0.3 · dossier autonome prêt pour la recette**
+**Version de travail 0.4 · application HTML autonome, hors ligne**
 
-Script Studio est un atelier de conception de films : partir d’une idée, ouvrir ou créer un projet, puis le développer dans des espaces consacrés au Studio, à l’Écriture, à la Narration, à la Réalisation et au Robot. Le projet est gratuit et distribué sous licence MIT.
+Script Studio accompagne la préparation d’un film, de la première idée au découpage de tournage. Les six espaces partagent un même projet : **Accueil, Studio, Écriture, Narration, Réalisation et Robot**. L’interface Cinema Gold fonctionne sans compte ni dépendance réseau.
 
 ## Démarrer
 
-Ouvre `index.html` dans un navigateur moderne. Aucun serveur, compte, abonnement ou accès internet n’est requis. Les feuilles de style et le JavaScript sont locaux.
+Ouvre `index.html` dans un navigateur moderne. Garde ensemble `index.html`, `css/`, `js/`, `docs/`, `examples/` et `schemas/`. Pour contrôler le dossier avec Node.js 18+, lance `npm test`.
 
-## Fonctionnel dans cette version
+## Pages et fonctions
 
-- Accueil avec les parcours **Ouvrir un projet**, **Nouveau projet** et **Créer à partir de zéro avec suggestions**.
-- Navigation permanente entre Accueil, Studio, Écriture, Narration, Réalisation et Robot.
-- Studio : fiche projet, documents artistiques, références, versions et exports imprimables.
-- Sauvegarde locale de plusieurs projets et reprise depuis la liste des récents.
-- Import de projets JSON et export du projet courant en `.fkproject.json`.
-- Écriture : séquences ordonnables, actions, dialogues, personnages liés, notes et aperçu scénaristique.
-- Narration : actes, personnages et arcs, intrigues secondaires et chronologie.
-- Réalisation : découpage technique, vignettes de storyboard, lieux et matériel.
-- Robot : contrôles déterministes de champs manquants et d’associations ; rapport imprimable. Aucune IA simulée.
-- Idées de départ locales : elles ne sont pas générées par une IA.
-- Mise en page Cinema Gold et aperçu du scénario sur fond papier.
+- **Accueil** : ouvrir/importer un projet, en créer un, reprendre un projet récent ou partir d’une suggestion locale complète.
+- **Studio** : tableau de bord, informations générales et production, pitch, synopsis court et développé, traitement, notes d’intention, références, dossier artistique, versions restaurables et exports.
+- **Écriture** : éditeur par séquence, aperçu scénaristique, actions, dialogues, personnages, parenthèses, transitions, voix off, notes, réorganisation des scènes, recherche/remplacement, versions, export TXT/Fountain et impression PDF.
+- **Narration** : actes et modèles de structure, intrigues, fiches détaillées des personnages, relations, chronologie à deux ordres, lieux et thématiques.
+- **Réalisation** : storyboard illustré, tableau de découpage technique avec colonnes sélectionnables, ordre des plans, liste triable et exportable en CSV/PDF, casting, équipe, direction artistique, lumière, son, lieux, matériel et références visuelles.
+- **Robot** : statistiques locales, répartition des répliques, présence des personnages, contrôles de continuité, rapports imprimables et pistes de travail fondées sur les champs manquants. Il ne réécrit pas le scénario et ne prétend pas être une IA.
 
-Les outils avancés de production, la restauration de versions, le dépouillement, les exports spécialisés et le schéma commun Production Tools restent à construire.
+Les onglets de chaque espace et la navigation du bas ouvrent les pages. Les fiches sont éditables; leurs associations utilisent les identifiants du même projet pour relier personnages, scènes, plans, lieux, casting et matériel.
 
-## Données et vie privée
+## Projets, sauvegarde et échanges
 
-Les projets sont enregistrés dans le stockage local du navigateur utilisé. Ils ne sont pas transmis à un serveur. Pour déplacer un projet vers un autre appareil ou navigateur, utilise **Fichier → Exporter le projet JSON**, puis importe ce fichier sur l’autre appareil. Les images de storyboard sont intégrées au projet JSON, avec une limite de 2,5 Mo par image.
+Les projets restent dans le stockage local du navigateur. Les sauvegardes JSON natives servent à transférer ou archiver un projet; une sauvegarde locale de sécurité est également conservée. L’historique permet de créer des points de reprise et de restaurer une version.
 
-## Structure du dossier
+L’export **Production Tools** produit un JSON d’échange. Les catégories sont sélectionnables; images intégrées et coordonnées personnelles sont décochées par défaut. Les tableaux de découpage s’exportent en CSV. Les commandes d’impression du navigateur permettent d’enregistrer les pages prévues en PDF.
+
+Une image de storyboard est intégrée au projet natif (2,5 Mo maximum par image). La capacité totale dépend du navigateur et de l’appareil; garde une copie JSON externe.
+
+## Dossier
 
 ```text
-index.html                 Entrée de l’application
-css/styles.css             Identité visuelle Cinema Gold, responsive et impression
-js/app.js                  Navigation, modèle, stockage et interactions
-docs/                      Guide de prise en main et architecture
+index.html                 Point d’entrée et modales
+css/styles.css             Identité visuelle, écrans adaptatifs et impression
+js/app.js                  Modèle commun, navigation, données et interactions
+docs/                      Guide utilisateur et architecture
 examples/                  Projet exemple importable
-schemas/                   Schéma JSON du format natif
-tests/                     Vérifications statiques sans dépendance
-LICENSE                    Licence MIT
-package.json               Commandes de vérification locales
+schemas/                   Schémas JSON natif et échange
+tests/                     Contrôles statiques
 ```
 
-## Compatibilité et limites
+## Vérification et limites
 
-Conçu pour les versions modernes de Chrome, Edge, Firefox et Safari. La sauvegarde repose sur le stockage local du navigateur ; elle ne remplace pas une copie JSON externe. Consulte [le guide de prise en main](docs/guide-utilisateur.md) et ouvre `examples/projet-exemple.fkproject.json` avec **Fichier → Importer un projet JSON** pour découvrir les pages reliées. Lance `npm test` ou `node tests/check-static.mjs` pour vérifier la structure hors ligne. Les tests interactifs navigateur restent à effectuer dans un environnement disposant d’un navigateur compatible. Les portables macOS et Windows seront étudiés après validation de la version HTML.
+`npm test` vérifie la syntaxe JavaScript, l’intégrité structurelle HTML, les ressources locales, le format JSON et le projet exemple. La recette interactive n’est pas encore validée : l’environnement utilisé ne dispose pas du binaire Chromium exécutable. Le site doit donc être ouvert et essayé dans un navigateur utilisateur avant de considérer la recette terminée.
 
-## Licence
-
-MIT. Voir [LICENSE](LICENSE).
+La sauvegarde locale est propre au navigateur et à l’appareil. N’efface pas ses données avant d’avoir exporté les projets que tu veux conserver. La licence du code est MIT (voir `LICENSE`).
