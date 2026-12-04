@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://falconkeys.com/schemas/production-exchange-1.0.0.json",
+  "title": "Falcon Keys Script Studio / Production Tools Exchange",
+  "type": "object",
+  "required": ["format", "schemaVersion", "sourceApplication", "targetApplication", "exportManifest", "project"],
+  "properties": {
+    "format": { "const": "falconkeys-production-exchange" },
+    "schemaVersion": { "const": "1.0.0" },
+    "sourceApplication": { "const": "ScriptStudio" },
+    "targetApplication": { "const": "ProdTools" },
+    "exportDate": { "type": "string", "format": "date-time" },
+    "exportManifest": { "type": "object", "required": ["selectedCategories", "omittedCategories"], "properties": { "selectedCategories": { "type": "array", "items": { "type": "string" } }, "omittedCategories": { "type": "array", "items": { "type": "string" } } } },
+    "project": { "type": ["object", "null"] },
+    "documents": { "type": "object" },
+    "characters": { "type": "array" }, "cast": { "type": "array" }, "crew": { "type": "array" },
+    "scenes": { "type": "array" }, "shots": { "type": "array" }, "storyboard": { "type": "array" },
+    "locations": { "type": "array" }, "equipment": { "type": "array" }, "props": { "type": "array" }, "costumes": { "type": "array" },
+    "artisticDirection": { "type": ["object", "null"] }, "lighting": { "type": ["object", "null"] }, "sound": { "type": ["object", "null"] },
+    "notes": { "type": "array" }, "assets": { "type": "array" }
+  },
+  "additionalProperties": true
+}
