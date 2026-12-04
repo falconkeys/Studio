@@ -24,5 +24,9 @@ for (const field of schema.required) assert.ok(Object.hasOwn(example, field), `C
 assert.ok(Array.isArray(example.scenes) && Array.isArray(example.characters), "Le projet exemple doit avoir des séquences et des personnages.");
 assert.ok(app.includes("falconkeys-scriptstudio-project"), "Le code doit reconnaître son format natif.");
 assert.ok(!/(?:https?:)?\/\/(?:fonts\.googleapis|cdn\.|unpkg\.com|jsdelivr\.net)/i.test(`${html}\n${css}\n${app}`), "Aucune dépendance CDN ne doit être nécessaire.");
+for (const token of ["data-studio-view", "data-writing-view", "data-narrative-view", "data-realisation-view", "data-robot-view", "production-export-form", "wide-data-table"]) assert.ok(html.includes(token) || app.includes(token) || css.includes(token), `Page ou fonction V0.4 manquante : ${token}`);
+for (const token of ["function exportProductionTools", "function restoreVersion", "function addParagraph", "function renderEntityPanel", "function runAudit", "data-entity-field", "data-shot-column", "template-nonlinear", "PISTES DE TRAVAIL LOCALES"]) assert.ok(app.includes(token), `Interaction ou fonction V0.4 manquante : ${token}`);
+const exchangeSchema = JSON.parse(await readFile(new URL("../schemas/production-exchange.schema.json", import.meta.url), "utf8"));
+assert.equal(exchangeSchema.properties.format.const, "falconkeys-production-exchange", "Le schéma d’échange Production Tools doit correspondre au format exporté.");
 
-console.log(`Contrôles statiques réussis : ${pages.length} espaces, ${ids.length} IDs uniques, ressources locales, format JSON et projet exemple valides.`);
+console.log(`Contrôles statiques réussis : ${pages.length} espaces, ${ids.length} IDs uniques, pages V0.4, ressources locales, schémas natif/échange et projet exemple valides.`);
