@@ -1,32 +1,23 @@
-# Architecture — Script Studio
+# Architecture — Script Studio 0.4
 
 ## Organisation
 
-L’application est une page HTML autonome avec feuilles de style et JavaScript locaux. Elle ne charge aucune bibliothèque ni ressource depuis un CDN.
+`index.html` rassemble six espaces persistants, leur navigation et les dialogues natifs. `css/styles.css` définit Cinema Gold, les écrans adaptatifs et l’impression. `js/app.js` gère le modèle commun, le rendu des pages, la persistance locale, l’import/export et les événements. Aucune bibliothèque externe n’est requise au lancement.
 
-| Élément | Rôle |
-|---|---|
-| `index.html` | Structure de l’application, espaces, formulaires et fenêtres de dialogue |
-| `css/styles.css` | Identité Cinema Gold, composants, adaptation aux écrans et impression |
-| `js/app.js` | Navigation, modèle de projet, stockage local, import/export et rendu |
-| `schemas/project.schema.json` | Description du format natif JSON |
-| `examples/projet-exemple.fkproject.json` | Projet de démonstration importable |
-| `tests/check-static.mjs` | Contrôles de structure et de ressources locales |
+## Modèle de projet commun
 
-## Données partagées
+Tous les espaces lisent et modifient un objet projet unique. Les collections utilisent des identifiants : personnages fictifs et comédiens restent distincts; séquences, actes, plans, vignettes, lieux et besoins techniques peuvent être associés entre eux. À l’import, les anciennes associations scène-personnage par nom sont converties en identifiants lorsqu’une fiche correspond.
 
-Tous les espaces utilisent le même objet projet et des identifiants stables pour relier les séquences, actes, personnages, plans et vignettes. Le navigateur stocke le projet courant et les projets récents dans `localStorage`. Les exportations sont des fichiers JSON portables.
+Le fichier natif utilise `falconkeys-scriptstudio-project`, version de schéma `1.0.0`. L’échange vers Production Tools utilise `falconkeys-production-exchange`, version `1.0.0`, avec manifeste des catégories choisies. Images et coordonnées personnelles sont explicitement facultatives. Deux schémas JSON décrivent ces formats.
 
-Le Robot applique des contrôles déterministes aux champs et liens renseignés. Il ne prétend pas effectuer une analyse dramaturgique ni appeler une intelligence artificielle.
+## Stockage et historique
 
-## Principes de développement
+Chaque projet est sérialisé sous sa propre clé localStorage; une clé désigne le projet actif et une courte liste permet de reprendre les derniers projets. Une sauvegarde de sécurité automatique conserve l’état précédent au plus une fois par minute. Les versions nommées contiennent un instantané complet restaurable. L’utilisateur doit exporter son JSON pour une archive durable ou un transfert.
 
-- Hors ligne par défaut et chemins relatifs.
-- Aucun secret, compte ou service externe requis.
-- Échapper les contenus saisis avant leur insertion dans le HTML.
-- Séparer les données du format d’échange Production Tools.
-- Ne déclarer comme validés que les parcours réellement essayés dans un navigateur.
+## Rendu et opérations
 
-## Étapes restant à valider
+La navigation et les actions partagent une délégation d’événements. Les champs modifient les collections par identifiant. Le tableau technique pilote la liste dérivée et l’export CSV; ses colonnes visibles sont configurables. Les actions d’impression passent par la boîte d’impression du navigateur. Les contrôles et statistiques du Robot sont locaux et ne réécrivent pas les textes.
 
-La vérification statique peut être lancée avec `npm test`. La recette navigateur couvre la création, la modification, la reprise et l’import/export, les associations entre espaces, l’impression et l’affichage mobile. Les versions avec restauration, exports spécialisés et intégration Production Tools restent des évolutions ultérieures.
+## Contraintes hors ligne
+
+Les styles et scripts sont voisins de `index.html`; les chemins relatifs permettent de déplacer le dossier complet. Aucun appel réseau n’est nécessaire. Les quotas de stockage du navigateur s’appliquent, surtout avec des images de storyboard. Les contrôles Node vérifient le code et la structure, mais une recette interactive dans un navigateur compatible reste indispensable.
