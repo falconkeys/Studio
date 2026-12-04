@@ -1,51 +1,23 @@
-# Architecture — Falcon Keys Script Studio
+# Architecture — Script Studio 0.4
 
-## Base HTML autonome · pages de projet
+## Organisation
 
-| Fichier | Responsabilité |
-|---|---|
-| `index.html` | Point d’entrée unique, espaces, menus, formulaires et dialogues natifs |
-| `css/styles.css` | Variables Cinema Gold, composants partagés, responsive et impression |
-| `js/app.js` | Navigation, modèle commun, stockage local, import/export, édition et rendu des pages |
+`index.html` rassemble six espaces persistants, leur navigation et les dialogues natifs. `css/styles.css` définit Cinema Gold, les écrans adaptatifs et l’impression. `js/app.js` gère le modèle commun, le rendu des pages, la persistance locale, l’import/export et les événements. Aucune bibliothèque externe n’est requise au lancement.
 
-## Modèle de projet V1
+## Modèle de projet commun
 
-Le format de sauvegarde natif est distinct du format d’échange Production Tools.
+Tous les espaces lisent et modifient un objet projet unique. Les collections utilisent des identifiants : personnages fictifs et comédiens restent distincts; séquences, actes, plans, vignettes, lieux et besoins techniques peuvent être associés entre eux. À l’import, les anciennes associations scène-personnage par nom sont converties en identifiants lorsqu’une fiche correspond.
 
-- `format`: `falconkeys-scriptstudio-project`
-- `schemaVersion`: `1.0.0`
-- `id`: identifiant stable du projet
-- `createdAt`, `updatedAt`: dates ISO 8601
-- `scenes`, `characters`, `acts`, `shots`, `locations`, `equipment`, `notes`: collections liées par des identifiants
-- `plots`, `timeline`, `storyboard`, `versions`: collections complémentaires
-- Documents artistiques et références : champs du projet
+Le fichier natif utilise `falconkeys-scriptstudio-project`, version de schéma `1.0.0`. L’échange vers Production Tools utilise `falconkeys-production-exchange`, version `1.0.0`, avec manifeste des catégories choisies. Images et coordonnées personnelles sont explicitement facultatives. Deux schémas JSON décrivent ces formats.
 
-Les objets sont stockés sous une clé locale propre au projet. Une clé séparée mémorise le projet actif. L’export JSON est une copie portable du modèle courant. Les images de storyboard de 2,5 Mo maximum sont encodées dans l’objet du projet. Le schéma d’échange interapplications sera ajouté dans une phase dédiée, avec son propre validateur.
+## Stockage et historique
 
-## Pages reliées
+Chaque projet est sérialisé sous sa propre clé localStorage; une clé désigne le projet actif et une courte liste permet de reprendre les derniers projets. Une sauvegarde de sécurité automatique conserve l’état précédent au plus une fois par minute. Les versions nommées contiennent un instantané complet restaurable. L’utilisateur doit exporter son JSON pour une archive durable ou un transfert.
 
-- **Studio** modifie le dossier artistique et les informations générales. Son tableau de bord reprend les compteurs issus des autres pages.
-- **Écriture** gère les scènes et paragraphes. Les scènes pointent vers des personnages et un acte.
-- **Narration** édite actes, personnages, intrigues et événements chronologiques.
-- **Réalisation** relie plans et vignettes de storyboard aux scènes ; lieux et matériel sont stockés dans le même projet.
-- **Robot** inspecte localement les relations et champs, puis stocke un rapport dans le projet.
+## Rendu et opérations
 
-Les pages utilisent toutes le même objet projet et sauvegardent dans le même stockage local.
+La navigation et les actions partagent une délégation d’événements. Les champs modifient les collections par identifiant. Le tableau technique pilote la liste dérivée et l’export CSV; ses colonnes visibles sont configurables. Les actions d’impression passent par la boîte d’impression du navigateur. Les contrôles et statistiques du Robot sont locaux et ne réécrivent pas les textes.
 
-## Principes
+## Contraintes hors ligne
 
-- Pas de dépendance CDN ou de service réseau obligatoire.
-- Chemins relatifs pour le CSS et le JavaScript.
-- Pas de secrets ou de clés API côté client.
-- Le Robot n’annonce pas de capacités IA absentes.
-- Les valeurs d’utilisateur sont échappées avant leur rendu HTML.
-- Les fonctionnalités non encore implémentées restent présentées comme en préparation.
-
-## Étapes suivantes
-
-1. Recette manuelle dans un navigateur et correction des anomalies.
-2. Gestion des versions avec restauration et sauvegardes de sécurité.
-3. Dépouillement, préparation avancée, gestion d’équipe et casting.
-4. Format d’échange Production Tools et validation interapplications.
-5. Exports spécialisés, tests de non-régression et guide PDF.
-6. Portage portable, après validation HTML.
+Les styles et scripts sont voisins de `index.html`; les chemins relatifs permettent de déplacer le dossier complet. Aucun appel réseau n’est nécessaire. Les quotas de stockage du navigateur s’appliquent, surtout avec des images de storyboard. Les contrôles Node vérifient le code et la structure, mais une recette interactive dans un navigateur compatible reste indispensable.
