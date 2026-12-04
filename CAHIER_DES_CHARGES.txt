@@ -1,0 +1,11 @@
+FALCON KEYS — SCRIPT STUDIO
+
+Accueil : ouvrir, nouveau projet, suggestions.
+Studio : synopsis, intention, versions, exports.
+Écriture : scénario, séquences, dialogues, notes.
+Narration : actes, intrigues, personnages, chronologie.
+Réalisation : storyboard, découpage, plans, lumière, son.
+Robot : analyse, continuité, rapports, suggestions, IA facultative.
+
+HTML/CSS/JS autonome, données locales, import/export, thème Cinema Gold, navigation basse, ressources locales. Tester navigation, sauvegarde, édition, cohérence, hors ligne et non-régression. Portables Mac et Windows après validation HTML.
+Statut : spécification initiale.
