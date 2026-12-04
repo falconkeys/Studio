@@ -1,0 +1,44 @@
+{
+  "format": "falconkeys-scriptstudio-project",
+  "schemaVersion": "1.0.0",
+  "id": "exemple-script-studio-001",
+  "createdAt": "2026-12-04T12:00:00.000Z",
+  "updatedAt": "2026-12-04T12:00:00.000Z",
+  "title": "Le message d’après",
+  "kind": "Court-métrage",
+  "genre": "Thriller intime",
+  "author": "Guillaume Moreau",
+  "duration": "12 minutes",
+  "logline": "Une monteuse reçoit chaque soir un message vocal daté du lendemain. Le dernier contient un détail qu’elle seule peut connaître.",
+  "productionCompany": "Falcon Keys",
+  "producer": "",
+  "director": "",
+  "cinematographer": "",
+  "scriptSupervisor": "",
+  "pitch": "Un suspense intime où le son devance l’image.",
+  "synopsisShort": "Lina reçoit des messages qui semblent venir du lendemain.",
+  "synopsis": "En travaillant seule dans une salle de montage, Lina découvre un message vocal qui décrit un événement avant qu’il ne se produise. Elle tente d’en vérifier l’origine et comprend peu à peu que le prochain message dépend de son propre choix.",
+  "treatment": "La salle de montage est presque vide. Un téléphone s’allume. La voix de Lina y raconte une action qu’elle n’a pas encore faite. Elle s’arrête, écoute, puis choisit de répondre.",
+  "authorIntent": "Faire naître le suspense à partir d’un lieu familier, du silence et d’un son impossible à dater.",
+  "directorIntent": "Garder une mise en scène simple, proche du visage et des gestes, avec le montage sonore comme moteur du récit.",
+  "references": { "films": "Thrillers à espace resserré", "image": "Reflets d’écran, lumière de veilleuse", "music": "Ambiances discrètes, sons de pièce" },
+  "acts": [
+    { "id": "acte-1", "title": "Acte I · Exposition", "summary": "Lina découvre le premier message." },
+    { "id": "acte-2", "title": "Acte II · Confrontation", "summary": "Les messages prédisent des détails de plus en plus personnels." },
+    { "id": "acte-3", "title": "Acte III · Résolution", "summary": "Lina choisit quoi faire du dernier message." }
+  ],
+  "scenes": [
+    { "id": "scene-001", "heading": "INT. SALLE DE MONTAGE — NUIT", "intExt": "INT.", "location": "Salle de montage", "timeOfDay": "NUIT", "action": "Lina termine un montage. Son téléphone vibre. Un nouveau message vocal apparaît.", "paragraphs": [{ "type": "character", "text": "LINA" }, { "type": "dialogue", "text": "Tu ne devrais pas encore écouter ça." }], "characters": ["character-lina"], "duration": "2 min", "actId": "acte-1" }
+  ],
+  "characters": [
+    { "id": "character-lina", "name": "Lina", "goal": "Comprendre qui lui envoie les messages.", "description": "Monteuse son, méthodique, habituée à travailler seule.", "arc": "De l’observation prudente à une décision assumée." }
+  ],
+  "plots": [{ "id": "plot-001", "title": "L’origine des messages", "description": "Les messages semblent enregistrés depuis la salle de montage." }],
+  "timeline": [{ "id": "event-001", "title": "Premier message", "description": "Le téléphone annonce un geste qui n’a pas encore eu lieu.", "sceneId": "scene-001" }],
+  "shots": [{ "id": "shot-001", "sceneId": "scene-001", "title": "Gros plan téléphone", "lens": "50 mm", "movement": "Fixe", "description": "L’écran s’allume dans le reflet de la vitre." }],
+  "storyboard": [],
+  "locations": [{ "id": "location-001", "name": "Salle de montage", "address": "À définir", "notes": "Décor intérieur contrôlable." }],
+  "equipment": [{ "id": "equipment-001", "name": "Enregistreur son", "quantity": 1, "notes": "Pour les ambiances de pièce." }],
+  "versions": [],
+  "notes": []
+}
