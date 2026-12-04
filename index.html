@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15171b">
+  <meta name="description" content="Falcon Keys Script Studio, atelier hors ligne d’écriture et de préparation cinématographique.">
+  <title>Falcon Keys — Script Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Falcon Keys Script Studio, accueil">
+      <span class="brand-mark">FK</span>
+      <span><strong>FALCON KEYS</strong><small>SCRIPT STUDIO</small></span>
+    </a>
+    <div class="project-chip"><span class="status-dot"></span><span id="active-project-title">Aucun projet ouvert</span><span id="save-status" class="save-status">Prêt</span></div>
+    <div class="top-actions">
+      <button class="icon-button" id="focus-toggle" title="Mode concentration" aria-label="Activer le mode concentration">⛶</button>
+      <button class="avatar" id="help-button" title="À propos">GM</button>
+    </div>
+  </header>
+
+  <nav class="menu-bar" aria-label="Menu principal">
+    <button data-menu="fichier">Fichier</button><button data-menu="edition">Édition</button>
+    <button data-menu="affichage">Affichage</button><button data-menu="projet">Projet</button>
+    <button data-menu="outils">Outils</button><button data-menu="aide">Aide</button>
+    <div class="menu-popover" id="menu-popover" hidden></div>
+  </nav>
+
+  <main id="app-main">
+    <section class="workspace active" id="page-accueil" data-page="accueil">
+      <div class="welcome-grid">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DE L’IDÉE AU PLATEAU</div>
+          <h1>Chaque film<br>commence quelque part.</h1>
+          <p>Un atelier pour écrire, structurer et préparer tes projets de film. Tes fichiers restent sur ton appareil, et Script Studio fonctionne hors ligne.</p>
+          <div class="welcome-actions">
+            <button class="button button-gold" data-action="open">Ouvrir un projet <span>↗</span></button>
+            <button class="button button-quiet" data-action="new">Nouveau projet <span>＋</span></button>
+          </div>
+          <button class="text-action" data-action="suggest">Créer à partir de zéro <span>→</span></button>
+        </div>
+        <div class="reel-art" aria-hidden="true">
+          <div class="reel-glow"></div><div class="reel-ring ring-one"></div><div class="reel-ring ring-two"></div>
+          <div class="reel-center"><span>FK</span><i></i></div><div class="reel-caption">STUDIO · 01</div>
+          <div class="art-label label-top">UNE HISTOIRE À RACONTER</div><div class="art-label label-bottom">ÉCRIRE · VOIR · TOURNER</div>
+        </div>
+      </div>
+
+      <div class="home-lower">
+        <section class="recent-section">
+          <div class="section-heading"><div><div class="eyebrow">REPRENDRE LE FIL</div><h2>Projets récents</h2></div><button class="text-action compact" data-action="open">Parcourir les projets <span>→</span></button></div>
+          <div id="recent-projects" class="recent-list"><div class="empty-state">Tes projets récents apparaîtront ici.</div></div>
+        </section>
+        <aside class="offline-card"><span class="offline-icon">◉</span><div><strong>Un studio, même sans réseau.</strong><p>Projets sauvegardés localement. Import et export JSON disponibles à tout moment.</p></div><span class="offline-status">HORS LIGNE</span></aside>
+      </div>
+    </section>
+
+    <section class="workspace" id="page-studio" data-page="studio">
+      <div class="page-heading"><div><div class="eyebrow">ESPACE DE PROJET</div><h1>Studio</h1><p class="muted">Le tableau de bord de ton film.</p></div><button class="button button-outline" data-action="project-info">Modifier les informations <span>↗</span></button></div>
+      <div class="project-overview" id="studio-overview"></div>
+      <div class="studio-grid"><article class="panel panel-feature"><div class="panel-kicker">DOSSIER ARTISTIQUE</div><h2 id="studio-film-title">Ton prochain film</h2><p id="studio-logline" class="muted">Ouvre ou crée un projet pour commencer à construire son univers.</p><div class="rule"></div><div class="studio-shortcuts"><button data-page-link="ecriture"><span class="shortcut-icon">✎</span><span><b>Écrire le scénario</b><small>La première scène t’attend</small></span><span>↗</span></button><button data-page-link="narration"><span class="shortcut-icon">◇</span><span><b>Construire le récit</b><small>Actes, intrigues et personnages</small></span><span>↗</span></button></div></article><article class="panel"><div class="panel-kicker">ÉTAT DU PROJET</div><div id="studio-progress" class="progress-list"></div></article></div>
+    </section>
+
+    <section class="workspace" id="page-ecriture" data-page="ecriture"><div class="page-heading"><div><div class="eyebrow">ESPACE DE TRAVAIL</div><h1>Écriture</h1><p class="muted">Le scénario prend forme, scène après scène.</p></div><button class="button button-outline" data-action="new-scene">＋ Ajouter une séquence</button></div><div class="workbench"><aside class="side-panel"><div class="panel-kicker">SÉQUENCES</div><div id="scene-list" class="scene-list"></div></aside><div class="script-stage"><div class="script-toolbar"><span class="live-label"><i></i> VERSION DE TRAVAIL</span><span id="scene-number">Aucune séquence</span></div><article class="script-paper" id="script-paper"><div class="empty-state">Crée un projet et ajoute ta première séquence.</div></article></div><aside class="inspector" id="inspector-writing"><div class="inspector-heading"><div class="panel-kicker">INSPECTEUR</div><button class="inspector-toggle" data-action="toggle-inspector" aria-label="Masquer l’inspecteur" title="Masquer l’inspecteur">↔</button></div><div id="scene-inspector" class="muted">Sélectionne une séquence pour consulter ses informations.</div></aside></div></section>
+
+    <section class="workspace" id="page-narration" data-page="narration"><div class="page-heading"><div><div class="eyebrow">ESPACE DE STRUCTURE</div><h1>Narration</h1><p class="muted">Dessiner les lignes de force du récit.</p></div><button class="button button-outline" data-action="add-character">＋ Ajouter un personnage</button></div><div class="narrative-grid" id="narrative-content"></div></section>
+
+    <section class="workspace" id="page-realisation" data-page="realisation"><div class="page-heading"><div><div class="eyebrow">ESPACE DE MISE EN SCÈNE</div><h1>Réalisation</h1><p class="muted">Du cadre imaginé aux choix de tournage.</p></div><button class="button button-outline" data-action="add-shot">＋ Ajouter un plan</button></div><div class="realisation-grid" id="realisation-content"></div></section>
+
+    <section class="workspace" id="page-robot" data-page="robot"><div class="page-heading"><div><div class="eyebrow">ASSISTANT DE TRAVAIL</div><h1>Robot</h1><p class="muted">Des contrôles locaux pour t’aider à relire ton projet.</p></div><span class="badge badge-neutral">ANALYSE LOCALE · EN PRÉPARATION</span></div><div class="robot-intro panel"><span class="robot-symbol">◎</span><div><h2>Un regard supplémentaire, sans fausse magie.</h2><p class="muted">Les prochaines étapes ajouteront des contrôles déterministes de continuité et des rapports. Aucune IA n’est simulée dans cette version.</p></div></div><div class="robot-grid" id="robot-content"></div></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Espaces de travail">
+    <button class="nav-item active" data-page="accueil"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+    <button class="nav-item" data-page="studio"><span class="nav-icon">▦</span><span>Studio</span></button>
+    <button class="nav-item" data-page="ecriture"><span class="nav-icon">✎</span><span>Écriture</span></button>
+    <button class="nav-item" data-page="narration"><span class="nav-icon">◇</span><span>Narration</span></button>
+    <button class="nav-item" data-page="realisation"><span class="nav-icon">▣</span><span>Réalisation</span></button>
+    <button class="nav-item" data-page="robot"><span class="nav-icon">◎</span><span>Robot</span></button>
+  </nav>
+
+  <dialog id="project-dialog" class="dialog-card"><form id="project-form"><div class="dialog-head"><div><div class="eyebrow">NOUVEAU DOSSIER</div><h2>Un film commence ici.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Fermer">×</button></div><p class="muted">Les champs restent modifiables plus tard. Tu peux aussi partir d’une idée suggérée.</p><div class="form-grid"><label class="field field-wide">Titre du projet<input name="title" placeholder="Ex. Le dernier appel" maxlength="120" required autofocus></label><label class="field">Type de projet<select name="kind"><option>Court-métrage</option><option>Long-métrage</option><option>Série</option><option>Web-série</option><option>Clip musical</option><option>Documentaire</option><option>Publicité</option><option>Bande démo</option><option>Projet libre</option></select></label><label class="field">Genre<input name="genre" placeholder="Drame, thriller…"></label><label class="field">Auteur<input name="author" placeholder="Nom de l’auteur"></label><label class="field">Durée envisagée<input name="duration" placeholder="Ex. 12 minutes"></label><label class="field field-wide">Logline / idée de départ<textarea name="logline" rows="3" placeholder="Une phrase pour poser l’histoire…"></textarea></label></div><div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Annuler</button><button class="button button-gold" type="submit">Créer le projet <span>→</span></button></div></form></dialog>
+
+  <dialog id="suggest-dialog" class="dialog-card suggest-dialog"><div class="dialog-head"><div><div class="eyebrow">ATELIER D’IDÉES · HORS LIGNE</div><h2>Une étincelle, puis le reste.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Fermer">×</button></div><p class="muted">Des propositions locales pour lancer l’écriture. Elles ne sont pas générées par une IA.</p><div id="suggestion-card" class="suggestion-card"></div><div class="suggest-actions"><button class="button button-outline" id="refresh-suggestion">↻ Une autre piste</button><button class="button button-gold" id="use-suggestion">Partir de cette idée <span>→</span></button></div></dialog>
+
+  <dialog id="info-dialog" class="dialog-card info-dialog"><div class="dialog-head"><div><div class="eyebrow">FALCON KEYS</div><h2>Script Studio</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Fermer">×</button></div><p>Version de travail 0.1 · prototype HTML autonome.</p><p class="muted">Les projets sont sauvegardés dans le stockage local du navigateur. Exporte régulièrement un fichier JSON pour conserver une copie indépendante.</p><div class="dialog-actions"><button class="button button-gold" data-close-dialog>Compris</button></div></dialog>
+
+  <input id="file-input" type="file" accept=".json,.fkproject,application/json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
