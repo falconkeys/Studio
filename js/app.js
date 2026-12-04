@@ -412,6 +412,10 @@
     $$('[data-action]').forEach((button) => button.addEventListener("click", () => handleAction(button.dataset.action, button)));
     $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
     $$("[data-menu]").forEach((button) => button.addEventListener("click", () => showMenu(button.dataset.menu, button)));
+    $("#menu-popover").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (button) handleAction(button.dataset.action, button);
+    });
     $("#project-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const values = Object.fromEntries(new FormData(event.currentTarget).entries());
